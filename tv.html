@@ -35,6 +35,30 @@
 
 /* One shared clearing image will sit beneath every wolf stage. */
 .pack[data-art-background="forest-clearing"]{background-image:var(--forest-clearing-art,none);background-size:cover;background-position:center bottom;background-repeat:no-repeat}
+
+/* Production wolf artwork */
+.pack[data-art-background="forest-clearing"]{background-image:url('/assets/forest-clearing.webp');background-size:cover;background-position:center bottom;background-repeat:no-repeat}
+.tv-intro{background-image:linear-gradient(180deg,#07111a33,#07111a66),url('/assets/forest-clearing.webp');background-size:cover;background-position:center}
+.tv-intro::before{background:linear-gradient(180deg,#07111a22 0%,transparent 45%,#10161caa 100%)}
+.alpha{background:transparent;border:0;box-shadow:none;border-radius:0;width:clamp(125px,15vw,220px);height:clamp(150px,19vw,270px)}
+.alpha::before{content:"";position:absolute;inset:0;background:url('/assets/mother-wolf.webp') center bottom/contain no-repeat;filter:drop-shadow(0 8px 12px #000b)}
+.alpha .wolf{display:none}
+.alpha small{position:absolute;bottom:-14px;white-space:nowrap;text-shadow:0 2px 5px #000}
+.cub{border:0;background:transparent;border-radius:0;padding:0;box-shadow:none;width:clamp(70px,8vw,116px);height:clamp(76px,9vw,130px)}
+.cub::before{content:"";position:absolute;inset:0;background-position:center bottom;background-repeat:no-repeat;background-size:contain;filter:drop-shadow(0 5px 8px #000b);transition:filter .3s}
+.cub[data-wolf-stage="family"][data-answer-state="waiting"]::before{background-image:url('/assets/pup-sleepy.webp')}
+.cub[data-wolf-stage="family"][data-answer-state="answered"]::before{background-image:url('/assets/pup-alert.webp')}
+.cub[data-wolf-stage="competition"]::before{background-image:url('/assets/adolescent-wolf.webp')}
+.cub[data-wolf-stage="final"][data-art-side="left"]::before{background-image:url('/assets/adult-rival-left.webp')}
+.cub[data-wolf-stage="final"][data-art-side="right"]::before{background-image:url('/assets/adult-rival-right.webp')}
+.cub[data-wolf-stage="champion"]::before{background-image:url('/assets/champion-wolf.webp')}
+.cub .cub-icon{opacity:0;font-size:0}
+.cub .cub-name{position:absolute;bottom:-15px;text-shadow:0 2px 5px #000;background:#111a;padding:1px 4px;border-radius:4px}
+.centre[data-stage="competition"] .cub{width:clamp(84px,9vw,132px);height:clamp(90px,10vw,145px);background:transparent;border:0}
+.centre[data-stage="final"] .cub{width:clamp(150px,17vw,245px);height:clamp(170px,19vw,270px);background:transparent;border:0;box-shadow:none}
+.centre[data-stage="champion"] .cub{width:clamp(130px,15vw,210px);height:clamp(150px,17vw,240px)}
+.winner{background:linear-gradient(180deg,#10182077,#101820bb)}
+.winner .wolf{width:min(34vw,330px);height:min(38vh,300px);font-size:0;background:url('/assets/champion-wolf.webp') center bottom/contain no-repeat;filter:drop-shadow(0 8px 18px #000b)}
 </style></head><body>
 <div id="setup" class="tvsetup"><div class="logo">🐺 LONE WOLF<small>TV AUDIENCE DISPLAY</small></div><p>Join the host's live game. Enter the same room code and Supabase project details used on the iPad.</p><label>Room code</label><input id="room" value="WOLF-4821"><label>Supabase project URL</label><input id="url" value="https://febwqypdvfahmwxjcwkz.supabase.co"><label>Supabase anon/public key</label><input id="key" value="sb_publishable_ymx5eh-6ZE38YooGw-gDMw_OzCUKe6r"><button class="primary" id="join" onclick="join()">Join game</button><p class="hint" id="status">A local same-browser preview is also available from the host's Open TV button.</p></div>
 <div id="gameApp" class="shell hidden"><div id="tvIntro" class="tv-intro" role="dialog" aria-label="Lone Wolf opening sequence" aria-modal="true"><div class="intro-treeline"></div><div class="intro-ground"></div><div class="intro-copy"><div class="intro-kicker">A family game of survival</div><h1 class="intro-title">LONE WOLF</h1><div class="intro-rule"></div><div class="intro-subtitle">THE LAST ONE STANDING</div><div class="intro-caption intro-caption-one">The forest falls quiet</div><div class="intro-caption intro-caption-two">The pack is gathering</div><div class="intro-caption intro-caption-three">Only one will remain</div></div><button id="skipIntro" class="intro-skip" type="button">SKIP INTRO</button></div><div class="top"><div class="logo">🐺 LONE WOLF<small>THE LAST ONE STANDING</small></div><div class="stats"><span class="stat"><b id="aliveCount">20</b> in pack</span><span class="stat"><b id="outCount">0</b> eliminated</span><span class="stat"><b id="qCount">0 / 86</b> question</span></div><button id="fullScreen">Full screen</button></div><main class="game"><section class="panel qpanel"><div class="eyebrow">The question</div><div class="qnum" id="qNum">WAITING FOR HOST</div><div class="qtext" id="qText">The pack is gathering…</div><div class="hint">Choose wisely. Only correct answers survive.</div></section><section class="panel centre"><div class="packhead"><strong>THE PACK</strong><span id="packCount">20 remain</span></div><div class="pack" id="pack" data-art-background="forest-clearing"><div class="alpha" data-art-slot="mother-wolf"><div class="wolf">🐺</div><small id="alphaLabel">THE ALPHA</small></div></div><div class="stagefoot"><span id="packStage">Mother wolf and her cubs</span><span>THE LAST ONE STANDING</span></div><div class="winner" id="winner" data-art-slot="champion-wolf"><div class="wolf">🐺</div><div class="eyebrow">THE LAST ONE STANDING</div><h2 id="winnerName">THE LONE WOLF</h2><p>One remains.</p></div></section><section class="panel apanel"><div class="eyebrow">Possible answers</div><div class="answers" id="answers"></div><div class="hint" id="answerHint">Waiting for the host.</div></section></main></div><div class="tvstatus" id="tvstatus"></div>
