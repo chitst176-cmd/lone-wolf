@@ -41,3 +41,8 @@ The TV page already exposes `data-art-background="forest-clearing"` on the pack,
 - Champion (1 alive): one adult wolf is centred; the winner title is shown.
 
 The current stage thresholds and TV transitions are implemented in `tv.html`. The final artwork still needs visual review on the actual television before being treated as complete.
+
+
+## Generated production asset package
+
+A matching optimized WebP package has been prepared. Extract the ZIP into the repository root so the eight files land in `assets/` with their exact names. The TV page now references these relative paths and renders the appropriate character art by stage and answer state. The package must be added to the repository before the artwork appears on the live GitHub Pages site.
